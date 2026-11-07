@@ -62,11 +62,14 @@ experiments/
   experiment_summary.py           summary scripts for application and validation outputs
   requirements.txt                Python dependencies for benchmark scripts
   rq2_scalability_benchmark.py    synthetic benchmark for scalability experiments
+  rq2_scale_out.py                scale-out test: more Edge nodes and more services
+  scale_out_section.tex           paper text (setup + results) of the scale-out test
   figures/                        generated plots for the experiments
   output/                         benchmark and summary results
     rq2_count_smoke/              smoke benchmark outputs
     rq2_sampling_smoke/            sample-size benchmark outputs
     rq2_scalability/              scalability benchmark outputs
+    rq2_scale_out/                scale-out test outputs (results.csv, results.json)
     rq2_smoke/                    smoke benchmark outputs
     rq2_smoke2/                   additional smoke outputs
     rq2_smoke3/                   additional smoke outputs
@@ -141,6 +144,40 @@ the plots from saved results without rerunning the planner. Search evaluation
 counts include greedy initialization and local-search scoring; wall-clock time
 covers the complete `plan_app` call, including candidate generation, search,
 baselines and replication.
+
+### RQ2 – Scale-out test (more Edge nodes and more services)
+
+This test checks that the approach keeps working when the deployment scales out.
+The three evaluated applications (their real contracts in `resource_estimation/output`
+and `offloadability/output`) are instantiated many times in several geographical
+zones. Each zone copies the topology of `deployment/infrastructure.json` (campus,
+farm and metro sites with the same Edge node profiles and links); each service
+instance has its own local devices, and all services share the Edge nodes and one
+Cloud node. All services are planned together, then checked by the Deployment
+Validator, including the joint constraints on shared nodes and links.
+
+```bash
+python experiments/rq2_scale_out.py                    # all scenarios (~20 min)
+python experiments/rq2_scale_out.py --scenario joint   # one scenario
+python experiments/rq2_scale_out.py --quick            # smoke test
+python experiments/rq2_scale_out.py --plot-only        # redraw figures from saved results
+```
+
+Scenarios:
+
+| Scenario | Services | Edge nodes |
+|---|---|---|
+| `edges` (more Edge nodes) | 30 | 10 → 400 |
+| `services` (more services) | 15 → 180 | 50 |
+| `joint` (both together) | 3 → 96 | 10 → 320 |
+
+For each case the script reports the services placed, the plans declared valid,
+joint violations, planning and validation time, and Edge utilization. Results
+are written to `experiments/output/rq2_scale_out/` and figures to
+`experiments/figures/fig_scale_out_*.pdf`. At this scale the planner uses
+exhaustive search for candidate spaces of at most 5,000 configurations and
+replicates the 20 best base configurations (`SCALE_PLANNING` in the script).
+Feasibility and validity are deterministic; planning times depend on the machine.
 
 ### Stage 5 – Validation
 
