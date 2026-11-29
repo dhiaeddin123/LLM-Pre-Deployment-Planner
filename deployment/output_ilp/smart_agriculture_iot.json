@@ -1,0 +1,138 @@
+{
+  "application_id": "smart_agriculture_iot",
+  "method": "ILP",
+  "solver": "OR-Tools SCIP",
+  "solver_info": {
+    "status": "optimal",
+    "solver_status": 0,
+    "solver": "OR-Tools SCIP",
+    "time_limited": false,
+    "oa_iterations": 2,
+    "lower_bound": 2.537501025252066,
+    "upper_bound": 2.5375016007999998,
+    "gap": 2.2681677661804362e-07,
+    "gap_basis": "oa_master_lower_bound",
+    "wall_time_ms": 18060.601200093515,
+    "num_variables": 131,
+    "num_constraints": 374,
+    "candidate_space": 11,
+    "replica_targets": {
+      "U5": 1
+    },
+    "replication_notes": {},
+    "objective_components_in_model": [
+      "network_traffic",
+      "wan_traffic",
+      "latency",
+      "device_load",
+      "load_imbalance",
+      "cloud_usage",
+      "assumption_risk",
+      "availability_shortfall",
+      "max_node_utilization"
+    ]
+  },
+  "candidate_nodes": {
+    "U5": [
+      "agri_phone",
+      "edge_1",
+      "edge_2",
+      "edge_3",
+      "edge_4",
+      "edge_5",
+      "edge_6",
+      "edge_7",
+      "edge_8",
+      "edge_9",
+      "edge_10"
+    ]
+  },
+  "rejected_nodes": {
+    "U5": {
+      "operator_pc": "foreign local device",
+      "agri_arduino": "non-comparable device (microcontroller)",
+      "crop_sensor": "non-comparable device (microcontroller)",
+      "cloud_1": "proximity regional to U4 (agri_phone) violated"
+    }
+  },
+  "primary_placement": {
+    "U5": [
+      "agri_phone"
+    ]
+  },
+  "placements": {
+    "U1": [
+      "agri_arduino"
+    ],
+    "U2": [
+      "agri_arduino"
+    ],
+    "U3": [
+      "agri_arduino"
+    ],
+    "U4": [
+      "agri_phone"
+    ],
+    "U6": [
+      "agri_phone"
+    ],
+    "U5": [
+      "agri_phone"
+    ]
+  },
+  "objective": {
+    "score": 2.537502,
+    "components": {
+      "network_traffic": 0.00016,
+      "wan_traffic": 0.0,
+      "latency": 12.0,
+      "device_load": 0.1375,
+      "load_imbalance": 0.0,
+      "max_node_utilization": 0.0,
+      "cloud_usage": 0,
+      "assumption_risk": 0,
+      "availability_shortfall": 0.0
+    }
+  },
+  "violations": [],
+  "node_utilization": {
+    "agri_phone": {
+      "cpu_cores": 0.138,
+      "memory_gb": 0.552
+    }
+  },
+  "link_load_mbps": {
+    "l_bt": 0.00016
+  },
+  "sla_compliance": {
+    "availability_mode": "soft",
+    "availability_target": 0.95,
+    "availability": {
+      "U1": 0.97,
+      "U2": 0.97,
+      "U3": 0.97,
+      "U4": 0.97,
+      "U6": 0.97,
+      "U5": 0.97
+    }
+  },
+  "replication_notes": {},
+  "replica_targets": {
+    "U5": 1
+  },
+  "search": {
+    "method": "ILP",
+    "configurations_evaluated": null,
+    "candidate_space": 11,
+    "num_variables": 131,
+    "num_constraints": 374,
+    "oa_iterations": 2,
+    "lower_bound": 2.537501025252066,
+    "gap": 2.2681677661804362e-07,
+    "gap_basis": "oa_master_lower_bound",
+    "time_limited": false,
+    "solver_status": "optimal",
+    "wall_time_ms": 18077.027
+  },
+  "status": "feasible"
+}

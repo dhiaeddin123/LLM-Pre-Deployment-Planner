@@ -1,0 +1,44 @@
+[
+  {
+    "m": 10,
+    "N": 32,
+    "seed": 20271124,
+    "status": "feasible",
+    "score": 1.4440491287109667,
+    "time_s": 60.52,
+    "vars": 7831,
+    "constraints": 30149,
+    "solver_status": "feasible_time_limit",
+    "gap": 0.5935387596376708,
+    "time_limited": true,
+    "oa_iterations": 2
+  },
+  {
+    "m": 20,
+    "N": 64,
+    "seed": 20281246,
+    "status": "feasible",
+    "score": 4.370128190843498,
+    "time_s": 61.52,
+    "vars": 52973,
+    "constraints": 209430,
+    "solver_status": "feasible_time_limit",
+    "gap": null,
+    "time_limited": true,
+    "oa_iterations": 1
+  },
+  {
+    "m": 40,
+    "N": 100,
+    "seed": 20301462,
+    "status": "infeasible",
+    "score": null,
+    "time_s": 16527.47,
+    "vars": null,
+    "constraints": null,
+    "solver_status": null,
+    "gap": null,
+    "time_limited": null,
+    "oa_iterations": null
+  }
+]

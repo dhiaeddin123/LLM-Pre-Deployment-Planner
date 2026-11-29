@@ -1,0 +1,53 @@
+{
+  "applications": [
+    "smart_surveillance",
+    "smart_agriculture_iot",
+    "crop_monitoring"
+  ],
+  "node_usage": {
+    "operator_pc": {
+      "cpu_cores": 1.038,
+      "memory_gb": 0.338
+    },
+    "agri_phone": {
+      "cpu_cores": 0.138,
+      "memory_gb": 0.276
+    },
+    "edge_1": {
+      "cpu_cores": 1.663,
+      "memory_gb": 1.5,
+      "gpu_memory_gb": 4.0,
+      "storage_gb": 0.5
+    },
+    "edge_2": {
+      "cpu_cores": 0.113,
+      "memory_gb": 0.251,
+      "storage_gb": 0.1
+    },
+    "edge_3": {
+      "cpu_cores": 0.113,
+      "memory_gb": 0.251,
+      "storage_gb": 0.1
+    },
+    "edge_4": {
+      "cpu_cores": 0.169,
+      "memory_gb": 0.314,
+      "storage_gb": 0.5
+    },
+    "edge_5": {
+      "cpu_cores": 0.181,
+      "memory_gb": 0.326,
+      "storage_gb": 0.5
+    }
+  },
+  "link_usage_mbps": {
+    "l_pc": 183.6016,
+    "l_e1": 183.6048,
+    "l_e2": 0.0016,
+    "l_e3": 0.0016,
+    "l_bt": 0.00016,
+    "l_crop": 4e-06,
+    "l_e4": 1.2e-05,
+    "l_e5": 1.6e-05
+  }
+}

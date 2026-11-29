@@ -1,0 +1,190 @@
+{
+  "application_id": "crop_monitoring",
+  "method": "ILP",
+  "solver": "OR-Tools SCIP",
+  "solver_info": {
+    "status": "optimal",
+    "solver_status": 0,
+    "solver": "OR-Tools SCIP",
+    "time_limited": false,
+    "oa_iterations": 2,
+    "lower_bound": 1.6462242419752355,
+    "upper_bound": 1.6462350206881395,
+    "gap": 6.5474933825044525e-06,
+    "gap_basis": "oa_master_lower_bound",
+    "wall_time_ms": 9282.799700042233,
+    "num_variables": 483,
+    "num_constraints": 1547,
+    "candidate_space": 1331,
+    "replica_targets": {
+      "U2": 1,
+      "U3": 2,
+      "U4": 2
+    },
+    "replication_notes": {},
+    "objective_components_in_model": [
+      "network_traffic",
+      "wan_traffic",
+      "latency",
+      "device_load",
+      "load_imbalance",
+      "cloud_usage",
+      "assumption_risk",
+      "availability_shortfall",
+      "max_node_utilization"
+    ]
+  },
+  "candidate_nodes": {
+    "U2": [
+      "edge_1",
+      "edge_2",
+      "edge_3",
+      "edge_4",
+      "edge_5",
+      "edge_6",
+      "edge_7",
+      "edge_8",
+      "edge_9",
+      "edge_10",
+      "cloud_1"
+    ],
+    "U3": [
+      "edge_1",
+      "edge_2",
+      "edge_3",
+      "edge_4",
+      "edge_5",
+      "edge_6",
+      "edge_7",
+      "edge_8",
+      "edge_9",
+      "edge_10",
+      "cloud_1"
+    ],
+    "U4": [
+      "edge_1",
+      "edge_2",
+      "edge_3",
+      "edge_4",
+      "edge_5",
+      "edge_6",
+      "edge_7",
+      "edge_8",
+      "edge_9",
+      "edge_10",
+      "cloud_1"
+    ]
+  },
+  "rejected_nodes": {
+    "U2": {
+      "operator_pc": "foreign local device",
+      "agri_arduino": "non-comparable device (microcontroller)",
+      "agri_phone": "foreign local device",
+      "crop_sensor": "non-comparable device (microcontroller)"
+    },
+    "U3": {
+      "operator_pc": "foreign local device",
+      "agri_arduino": "non-comparable device (microcontroller)",
+      "agri_phone": "foreign local device",
+      "crop_sensor": "non-comparable device (microcontroller)"
+    },
+    "U4": {
+      "operator_pc": "foreign local device",
+      "agri_arduino": "non-comparable device (microcontroller)",
+      "agri_phone": "foreign local device",
+      "crop_sensor": "non-comparable device (microcontroller)"
+    }
+  },
+  "primary_placement": {
+    "U2": [
+      "edge_5"
+    ],
+    "U3": [
+      "edge_4",
+      "edge_5"
+    ],
+    "U4": [
+      "edge_4",
+      "edge_5"
+    ]
+  },
+  "placements": {
+    "U1": [
+      "crop_sensor"
+    ],
+    "U2": [
+      "edge_5"
+    ],
+    "U3": [
+      "edge_4",
+      "edge_5"
+    ],
+    "U4": [
+      "edge_4",
+      "edge_5"
+    ]
+  },
+  "objective": {
+    "score": 1.646235,
+    "components": {
+      "network_traffic": 1.6e-05,
+      "wan_traffic": 0.0,
+      "latency": 3.3,
+      "device_load": 0.0,
+      "load_imbalance": -0.000688,
+      "max_node_utilization": 0.0,
+      "cloud_usage": 0,
+      "assumption_risk": 2,
+      "availability_shortfall": 0.0
+    }
+  },
+  "violations": [],
+  "node_utilization": {
+    "edge_5": {
+      "cpu_cores": 0.015,
+      "memory_gb": 0.014,
+      "storage_gb": 0.006
+    },
+    "edge_4": {
+      "cpu_cores": 0.011,
+      "memory_gb": 0.01,
+      "storage_gb": 0.005
+    }
+  },
+  "link_load_mbps": {
+    "l_crop": 4e-06,
+    "l_e4": 1.2e-05,
+    "l_e5": 1.6e-05
+  },
+  "sla_compliance": {
+    "availability_mode": "soft",
+    "availability_target": 0.99,
+    "availability": {
+      "U1": 0.97,
+      "U2": 0.99,
+      "U3": 0.9999,
+      "U4": 0.9999
+    }
+  },
+  "replication_notes": {},
+  "replica_targets": {
+    "U2": 1,
+    "U3": 2,
+    "U4": 2
+  },
+  "search": {
+    "method": "ILP",
+    "configurations_evaluated": null,
+    "candidate_space": 1331,
+    "num_variables": 483,
+    "num_constraints": 1547,
+    "oa_iterations": 2,
+    "lower_bound": 1.6462242419752355,
+    "gap": 6.5474933825044525e-06,
+    "gap_basis": "oa_master_lower_bound",
+    "time_limited": false,
+    "solver_status": "optimal",
+    "wall_time_ms": 9296.009
+  },
+  "status": "feasible"
+}

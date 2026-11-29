@@ -1,0 +1,235 @@
+{
+  "application_id": "smart_surveillance",
+  "method": "ILP",
+  "solver": "OR-Tools SCIP",
+  "solver_info": {
+    "status": "optimal",
+    "solver_status": 0,
+    "solver": "OR-Tools SCIP",
+    "time_limited": false,
+    "oa_iterations": 3,
+    "lower_bound": 10.521874234342958,
+    "upper_bound": 10.523283544863862,
+    "gap": 0.0001339230778012933,
+    "gap_basis": "oa_master_lower_bound",
+    "wall_time_ms": 3495.182799990289,
+    "num_variables": 257,
+    "num_constraints": 716,
+    "candidate_space": 192,
+    "replica_targets": {
+      "U3": 1,
+      "U5": 1,
+      "U6": 1,
+      "U7": 2
+    },
+    "replication_notes": {},
+    "objective_components_in_model": [
+      "network_traffic",
+      "wan_traffic",
+      "latency",
+      "device_load",
+      "load_imbalance",
+      "cloud_usage",
+      "assumption_risk",
+      "availability_shortfall",
+      "max_node_utilization"
+    ]
+  },
+  "candidate_nodes": {
+    "U3": [
+      "operator_pc",
+      "edge_1",
+      "edge_2",
+      "edge_3"
+    ],
+    "U5": [
+      "edge_1",
+      "edge_3"
+    ],
+    "U6": [
+      "edge_1",
+      "edge_3"
+    ],
+    "U7": [
+      "operator_pc",
+      "edge_1",
+      "edge_2",
+      "edge_3",
+      "edge_4",
+      "edge_5",
+      "edge_6",
+      "edge_7",
+      "edge_8",
+      "edge_9",
+      "edge_10",
+      "cloud_1"
+    ]
+  },
+  "rejected_nodes": {
+    "U3": {
+      "agri_arduino": "non-comparable device (microcontroller)",
+      "agri_phone": "foreign local device",
+      "crop_sensor": "non-comparable device (microcontroller)",
+      "edge_4": "proximity same_site to U2 (operator_pc) violated",
+      "edge_5": "proximity same_site to U2 (operator_pc) violated",
+      "edge_6": "proximity same_site to U2 (operator_pc) violated",
+      "edge_7": "proximity same_site to U2 (operator_pc) violated",
+      "edge_8": "proximity same_site to U2 (operator_pc) violated",
+      "edge_9": "proximity same_site to U2 (operator_pc) violated",
+      "edge_10": "proximity same_site to U2 (operator_pc) violated",
+      "cloud_1": "proximity same_site to U2 (operator_pc) violated"
+    },
+    "U5": {
+      "operator_pc": "no GPU / insufficient GPU memory",
+      "agri_arduino": "non-comparable device (microcontroller)",
+      "agri_phone": "foreign local device",
+      "crop_sensor": "non-comparable device (microcontroller)",
+      "edge_2": "no GPU / insufficient GPU memory",
+      "edge_4": "no GPU / insufficient GPU memory",
+      "edge_5": "no GPU / insufficient GPU memory",
+      "edge_6": "no GPU / insufficient GPU memory",
+      "edge_7": "proximity same_site to U1 (operator_pc) violated",
+      "edge_8": "no GPU / insufficient GPU memory",
+      "edge_9": "no GPU / insufficient GPU memory",
+      "edge_10": "no GPU / insufficient GPU memory",
+      "cloud_1": "proximity same_site to U1 (operator_pc) violated"
+    },
+    "U6": {
+      "operator_pc": "no GPU / insufficient GPU memory",
+      "agri_arduino": "non-comparable device (microcontroller)",
+      "agri_phone": "foreign local device",
+      "crop_sensor": "non-comparable device (microcontroller)",
+      "edge_2": "no GPU / insufficient GPU memory",
+      "edge_4": "no GPU / insufficient GPU memory",
+      "edge_5": "no GPU / insufficient GPU memory",
+      "edge_6": "no GPU / insufficient GPU memory",
+      "edge_7": "proximity same_site to U1 (operator_pc) violated",
+      "edge_8": "no GPU / insufficient GPU memory",
+      "edge_9": "no GPU / insufficient GPU memory",
+      "edge_10": "no GPU / insufficient GPU memory",
+      "cloud_1": "proximity same_site to U1 (operator_pc) violated"
+    },
+    "U7": {
+      "agri_arduino": "non-comparable device (microcontroller)",
+      "agri_phone": "foreign local device",
+      "crop_sensor": "non-comparable device (microcontroller)"
+    }
+  },
+  "primary_placement": {
+    "U3": [
+      "operator_pc"
+    ],
+    "U5": [
+      "edge_1"
+    ],
+    "U6": [
+      "edge_1"
+    ],
+    "U7": [
+      "edge_2",
+      "edge_3"
+    ]
+  },
+  "placements": {
+    "U1": [
+      "operator_pc"
+    ],
+    "U2": [
+      "operator_pc"
+    ],
+    "U3": [
+      "operator_pc"
+    ],
+    "U5": [
+      "edge_1"
+    ],
+    "U6": [
+      "edge_1"
+    ],
+    "U7": [
+      "edge_2",
+      "edge_3"
+    ],
+    "U4": [
+      "edge_1"
+    ]
+  },
+  "objective": {
+    "score": 10.523284,
+    "components": {
+      "network_traffic": 183.6048,
+      "wan_traffic": 0.0,
+      "latency": 2.825,
+      "device_load": 0.259375,
+      "load_imbalance": 0.143143,
+      "max_node_utilization": 0.5,
+      "cloud_usage": 0,
+      "assumption_risk": 2,
+      "availability_shortfall": 0.01
+    }
+  },
+  "violations": [],
+  "node_utilization": {
+    "edge_3": {
+      "cpu_cores": 0.014,
+      "memory_gb": 0.016,
+      "storage_gb": 0.002
+    },
+    "operator_pc": {
+      "cpu_cores": 0.259,
+      "memory_gb": 0.042
+    },
+    "edge_1": {
+      "cpu_cores": 0.104,
+      "memory_gb": 0.047,
+      "gpu_memory_gb": 0.5,
+      "storage_gb": 0.005
+    },
+    "edge_2": {
+      "cpu_cores": 0.007,
+      "memory_gb": 0.008,
+      "storage_gb": 0.001
+    }
+  },
+  "link_load_mbps": {
+    "l_pc": 183.6016,
+    "l_e1": 183.6048,
+    "l_e2": 0.0016,
+    "l_e3": 0.0016
+  },
+  "sla_compliance": {
+    "availability_mode": "soft",
+    "availability_target": 0.99,
+    "availability": {
+      "U1": 0.98,
+      "U2": 0.98,
+      "U3": 0.98,
+      "U5": 0.99,
+      "U6": 0.99,
+      "U7": 0.9999,
+      "U4": 0.99
+    }
+  },
+  "replication_notes": {},
+  "replica_targets": {
+    "U3": 1,
+    "U5": 1,
+    "U6": 1,
+    "U7": 2
+  },
+  "search": {
+    "method": "ILP",
+    "configurations_evaluated": null,
+    "candidate_space": 192,
+    "num_variables": 257,
+    "num_constraints": 716,
+    "oa_iterations": 3,
+    "lower_bound": 10.521874234342958,
+    "gap": 0.0001339230778012933,
+    "gap_basis": "oa_master_lower_bound",
+    "time_limited": false,
+    "solver_status": "optimal",
+    "wall_time_ms": 3503.469
+  },
+  "status": "feasible"
+}

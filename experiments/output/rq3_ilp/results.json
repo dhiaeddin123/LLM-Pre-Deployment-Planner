@@ -1,0 +1,3324 @@
+{
+  "metadata": {
+    "seed": 20261126,
+    "repetitions": 1,
+    "ilp_time_limit_ms": 60000,
+    "max_oa_iterations": 25,
+    "oa_tolerance": 0.001,
+    "synthetic_grid": "2:8,3:8,4:8,2:16,3:16,4:16,5:16,2:24,4:24,6:16",
+    "score_source": "deployment_planner.evaluate() for both planners",
+    "timing_scope": "Proposed: end-to-end plan_app (candidate generation, search, baselines, replication), as in RQ2. ILP: candidate generation, model build, OA solve loop and exact evaluation.",
+    "python_version": "3.13.5 (tags/v3.13.5:6cb20a2, Jun 11 2025, 16:15:46) [MSC v.1943 64 bit (AMD64)]",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "total_wall_seconds": 532.56
+  },
+  "cases": [
+    {
+      "suite": "real",
+      "case": "smart_surveillance",
+      "application": "smart_surveillance",
+      "m": 4,
+      "N": 10,
+      "seed": null,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 10.523283544863862,
+        "score_reported": 10.5233,
+        "time_s": 0.2365484000183642,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 192,
+        "candidate_space": 192,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U1": [
+            "operator_pc"
+          ],
+          "U2": [
+            "operator_pc"
+          ],
+          "U3": [
+            "operator_pc"
+          ],
+          "U4": [
+            "edge_1"
+          ],
+          "U5": [
+            "edge_1"
+          ],
+          "U6": [
+            "edge_1"
+          ],
+          "U7": [
+            "edge_2",
+            "edge_3"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 10.523283544863862,
+        "score_reported": 10.523284,
+        "time_s": 4.049403200042434,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 192,
+        "num_variables": 257,
+        "num_constraints": 716,
+        "oa_iterations": 3,
+        "lower_bound": 10.521874234342958,
+        "gap": 0.0001339230778012933,
+        "time_limited": false,
+        "solver_status": "optimal",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U1": [
+            "operator_pc"
+          ],
+          "U2": [
+            "operator_pc"
+          ],
+          "U3": [
+            "operator_pc"
+          ],
+          "U5": [
+            "edge_1"
+          ],
+          "U6": [
+            "edge_1"
+          ],
+          "U7": [
+            "edge_2",
+            "edge_3"
+          ],
+          "U4": [
+            "edge_1"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": true,
+        "speedup_proposed_over_ilp": 0.0584156203600287,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 10.5233,
+          "score_before_replication": 10.5276,
+          "components": {
+            "network_traffic": 183.6048,
+            "wan_traffic": 0.0,
+            "latency": 2.825,
+            "device_load": 0.259375,
+            "load_imbalance": 0.143143,
+            "max_node_utilization": 0.5,
+            "cloud_usage": 0,
+            "assumption_risk": 2,
+            "availability_shortfall": 0.01
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 192
+        },
+        "solver_info": null,
+        "placements": {
+          "U1": [
+            "operator_pc"
+          ],
+          "U2": [
+            "operator_pc"
+          ],
+          "U3": [
+            "operator_pc"
+          ],
+          "U4": [
+            "edge_1"
+          ],
+          "U5": [
+            "edge_1"
+          ],
+          "U6": [
+            "edge_1"
+          ],
+          "U7": [
+            "edge_2",
+            "edge_3"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "edge_2": {
+            "cpu_cores": 0.007,
+            "memory_gb": 0.008,
+            "storage_gb": 0.001
+          },
+          "operator_pc": {
+            "cpu_cores": 0.259,
+            "memory_gb": 0.042
+          },
+          "edge_1": {
+            "cpu_cores": 0.104,
+            "memory_gb": 0.047,
+            "gpu_memory_gb": 0.5,
+            "storage_gb": 0.005
+          },
+          "edge_3": {
+            "cpu_cores": 0.014,
+            "memory_gb": 0.016,
+            "storage_gb": 0.002
+          }
+        },
+        "link_load_mbps": {
+          "l_pc": 183.6016,
+          "l_e1": 183.6048,
+          "l_e2": 0.0016,
+          "l_e3": 0.0016
+        },
+        "replication_notes": [
+          "U7: 2 replicas on edge_3, edge_2 because the SLA policy requests desired_replicas=2 (max 2) for smart_surveillance; one replica per node (anti-affinity). Replication semantics: mirrored - the unit holds persistent data, so every replica receives ALL writes and keeps a full copy (2x write traffic, full CPU and storage per replica). ASSUMPTION: replicas are kept consistent by asynchronous write replication; ordering/consistency is not modelled."
+        ]
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 10.523284,
+          "components": {
+            "network_traffic": 183.6048,
+            "wan_traffic": 0.0,
+            "latency": 2.825,
+            "device_load": 0.259375,
+            "load_imbalance": 0.143143,
+            "max_node_utilization": 0.5,
+            "cloud_usage": 0,
+            "assumption_risk": 2,
+            "availability_shortfall": 0.01
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 192,
+          "num_variables": 257,
+          "num_constraints": 716,
+          "oa_iterations": 3,
+          "lower_bound": 10.521874234342958,
+          "gap": 0.0001339230778012933,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": false
+        },
+        "solver_info": {
+          "status": "optimal",
+          "solver_status": 0,
+          "solver": "OR-Tools SCIP",
+          "time_limited": false,
+          "oa_iterations": 3,
+          "lower_bound": 10.521874234342958,
+          "upper_bound": 10.523283544863862,
+          "gap": 0.0001339230778012933,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 4041.2686000345275,
+          "num_variables": 257,
+          "num_constraints": 716,
+          "candidate_space": 192,
+          "replica_targets": {
+            "U3": 1,
+            "U5": 1,
+            "U6": 1,
+            "U7": 2
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U1": [
+            "operator_pc"
+          ],
+          "U2": [
+            "operator_pc"
+          ],
+          "U3": [
+            "operator_pc"
+          ],
+          "U5": [
+            "edge_1"
+          ],
+          "U6": [
+            "edge_1"
+          ],
+          "U7": [
+            "edge_2",
+            "edge_3"
+          ],
+          "U4": [
+            "edge_1"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "operator_pc": {
+            "cpu_cores": 0.259,
+            "memory_gb": 0.042
+          },
+          "edge_1": {
+            "cpu_cores": 0.104,
+            "memory_gb": 0.047,
+            "gpu_memory_gb": 0.5,
+            "storage_gb": 0.005
+          },
+          "edge_3": {
+            "cpu_cores": 0.014,
+            "memory_gb": 0.016,
+            "storage_gb": 0.002
+          },
+          "edge_2": {
+            "cpu_cores": 0.007,
+            "memory_gb": 0.008,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "l_pc": 183.6016,
+          "l_e1": 183.6048,
+          "l_e2": 0.0016,
+          "l_e3": 0.0016
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "real",
+      "case": "smart_agriculture_iot",
+      "application": "smart_agriculture_iot",
+      "m": 1,
+      "N": 10,
+      "seed": null,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.5375016007999998,
+        "score_reported": 2.5375,
+        "time_s": 0.013779599918052554,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 11,
+        "candidate_space": 11,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U1": [
+            "agri_arduino"
+          ],
+          "U2": [
+            "agri_arduino"
+          ],
+          "U3": [
+            "agri_arduino"
+          ],
+          "U4": [
+            "agri_phone"
+          ],
+          "U5": [
+            "agri_phone"
+          ],
+          "U6": [
+            "agri_phone"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.5375016007999998,
+        "score_reported": 2.537502,
+        "time_s": 20.11061830003746,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 11,
+        "num_variables": 131,
+        "num_constraints": 374,
+        "oa_iterations": 2,
+        "lower_bound": 2.537501025252066,
+        "gap": 2.2681677661804362e-07,
+        "time_limited": false,
+        "solver_status": "optimal",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U1": [
+            "agri_arduino"
+          ],
+          "U2": [
+            "agri_arduino"
+          ],
+          "U3": [
+            "agri_arduino"
+          ],
+          "U4": [
+            "agri_phone"
+          ],
+          "U6": [
+            "agri_phone"
+          ],
+          "U5": [
+            "agri_phone"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": true,
+        "speedup_proposed_over_ilp": 0.0006851902667769736,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.5375,
+          "score_before_replication": 2.5375,
+          "components": {
+            "network_traffic": 0.00016,
+            "wan_traffic": 0.0,
+            "latency": 12.0,
+            "device_load": 0.1375,
+            "load_imbalance": 0.0,
+            "max_node_utilization": 0.0,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 11
+        },
+        "solver_info": null,
+        "placements": {
+          "U1": [
+            "agri_arduino"
+          ],
+          "U2": [
+            "agri_arduino"
+          ],
+          "U3": [
+            "agri_arduino"
+          ],
+          "U4": [
+            "agri_phone"
+          ],
+          "U5": [
+            "agri_phone"
+          ],
+          "U6": [
+            "agri_phone"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "agri_phone": {
+            "cpu_cores": 0.138,
+            "memory_gb": 0.552
+          }
+        },
+        "link_load_mbps": {
+          "l_bt": 0.00016
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.537502,
+          "components": {
+            "network_traffic": 0.00016,
+            "wan_traffic": 0.0,
+            "latency": 12.0,
+            "device_load": 0.1375,
+            "load_imbalance": 0.0,
+            "max_node_utilization": 0.0,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 11,
+          "num_variables": 131,
+          "num_constraints": 374,
+          "oa_iterations": 2,
+          "lower_bound": 2.537501025252066,
+          "gap": 2.2681677661804362e-07,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": false
+        },
+        "solver_info": {
+          "status": "optimal",
+          "solver_status": 0,
+          "solver": "OR-Tools SCIP",
+          "time_limited": false,
+          "oa_iterations": 2,
+          "lower_bound": 2.537501025252066,
+          "upper_bound": 2.5375016007999998,
+          "gap": 2.2681677661804362e-07,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 20092.996000079438,
+          "num_variables": 131,
+          "num_constraints": 374,
+          "candidate_space": 11,
+          "replica_targets": {
+            "U5": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U1": [
+            "agri_arduino"
+          ],
+          "U2": [
+            "agri_arduino"
+          ],
+          "U3": [
+            "agri_arduino"
+          ],
+          "U4": [
+            "agri_phone"
+          ],
+          "U6": [
+            "agri_phone"
+          ],
+          "U5": [
+            "agri_phone"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "agri_phone": {
+            "cpu_cores": 0.138,
+            "memory_gb": 0.552
+          }
+        },
+        "link_load_mbps": {
+          "l_bt": 0.00016
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "real",
+      "case": "crop_monitoring",
+      "application": "crop_monitoring",
+      "m": 3,
+      "N": 10,
+      "seed": null,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 1.6462350206881395,
+        "score_reported": 1.6462,
+        "time_s": 9.767043400090188,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 1331,
+        "candidate_space": 1331,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U1": [
+            "crop_sensor"
+          ],
+          "U2": [
+            "edge_5"
+          ],
+          "U3": [
+            "edge_4",
+            "edge_5"
+          ],
+          "U4": [
+            "edge_4",
+            "edge_5"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 1.6462350206881395,
+        "score_reported": 1.646235,
+        "time_s": 10.671082000015303,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 1331,
+        "num_variables": 483,
+        "num_constraints": 1547,
+        "oa_iterations": 2,
+        "lower_bound": 1.6462242419752355,
+        "gap": 6.5474933825044525e-06,
+        "time_limited": false,
+        "solver_status": "optimal",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U1": [
+            "crop_sensor"
+          ],
+          "U2": [
+            "edge_5"
+          ],
+          "U3": [
+            "edge_4",
+            "edge_5"
+          ],
+          "U4": [
+            "edge_4",
+            "edge_5"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": true,
+        "speedup_proposed_over_ilp": 0.9152814494421635,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 1.6462,
+          "score_before_replication": 1.6108,
+          "components": {
+            "network_traffic": 1.6e-05,
+            "wan_traffic": 0.0,
+            "latency": 3.3,
+            "device_load": 0.0,
+            "load_imbalance": -0.000688,
+            "max_node_utilization": 0.0,
+            "cloud_usage": 0,
+            "assumption_risk": 2,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 1331
+        },
+        "solver_info": null,
+        "placements": {
+          "U1": [
+            "crop_sensor"
+          ],
+          "U2": [
+            "edge_5"
+          ],
+          "U3": [
+            "edge_4",
+            "edge_5"
+          ],
+          "U4": [
+            "edge_4",
+            "edge_5"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "edge_4": {
+            "cpu_cores": 0.011,
+            "memory_gb": 0.01,
+            "storage_gb": 0.005
+          },
+          "edge_5": {
+            "cpu_cores": 0.015,
+            "memory_gb": 0.014,
+            "storage_gb": 0.006
+          }
+        },
+        "link_load_mbps": {
+          "l_crop": 4e-06,
+          "l_e4": 1.2e-05,
+          "l_e5": 1.6e-05
+        },
+        "replication_notes": [
+          "U3: 2 replicas on edge_5, edge_4 because the SLA policy requests desired_replicas=2 (max 2) for crop_monitoring; one replica per node (anti-affinity). Replication semantics: load_split (stateless) - incoming traffic and CPU work are divided among the 2 replicas.",
+          "U4: 2 replicas on edge_5, edge_4 because the SLA policy requests desired_replicas=2 (max 2) for crop_monitoring; one replica per node (anti-affinity). Replication semantics: mirrored - the unit holds persistent data, so every replica receives ALL writes and keeps a full copy (2x write traffic, full CPU and storage per replica). ASSUMPTION: replicas are kept consistent by asynchronous write replication; ordering/consistency is not modelled."
+        ]
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 1.646235,
+          "components": {
+            "network_traffic": 1.6e-05,
+            "wan_traffic": 0.0,
+            "latency": 3.3,
+            "device_load": 0.0,
+            "load_imbalance": -0.000688,
+            "max_node_utilization": 0.0,
+            "cloud_usage": 0,
+            "assumption_risk": 2,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 1331,
+          "num_variables": 483,
+          "num_constraints": 1547,
+          "oa_iterations": 2,
+          "lower_bound": 1.6462242419752355,
+          "gap": 6.5474933825044525e-06,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": false
+        },
+        "solver_info": {
+          "status": "optimal",
+          "solver_status": 0,
+          "solver": "OR-Tools SCIP",
+          "time_limited": false,
+          "oa_iterations": 2,
+          "lower_bound": 1.6462242419752355,
+          "upper_bound": 1.6462350206881395,
+          "gap": 6.5474933825044525e-06,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 10659.088999964297,
+          "num_variables": 483,
+          "num_constraints": 1547,
+          "candidate_space": 1331,
+          "replica_targets": {
+            "U2": 1,
+            "U3": 2,
+            "U4": 2
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U1": [
+            "crop_sensor"
+          ],
+          "U2": [
+            "edge_5"
+          ],
+          "U3": [
+            "edge_4",
+            "edge_5"
+          ],
+          "U4": [
+            "edge_4",
+            "edge_5"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "edge_4": {
+            "cpu_cores": 0.011,
+            "memory_gb": 0.01,
+            "storage_gb": 0.005
+          },
+          "edge_5": {
+            "cpu_cores": 0.015,
+            "memory_gb": 0.014,
+            "storage_gb": 0.006
+          }
+        },
+        "link_load_mbps": {
+          "l_crop": 4e-06,
+          "l_e4": 1.2e-05,
+          "l_e5": 1.6e-05
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m2_N8",
+      "application": "synthetic_m2_n8_s20263152",
+      "m": 2,
+      "N": 8,
+      "seed": 20263152,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.134198402636772,
+        "score_reported": 2.1342,
+        "time_s": 0.0038890999276190996,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 4,
+        "candidate_space": 4,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.134198402636772,
+        "score_reported": 2.134198,
+        "time_s": 4.474054199992679,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 4,
+        "num_variables": 90,
+        "num_constraints": 210,
+        "oa_iterations": 2,
+        "lower_bound": 2.1341979643649807,
+        "gap": 2.05356629806161e-07,
+        "time_limited": false,
+        "solver_status": "optimal",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": true,
+        "speedup_proposed_over_ilp": 0.0008692563285499455,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.1342,
+          "score_before_replication": 2.1342,
+          "components": {
+            "network_traffic": 0.01,
+            "wan_traffic": 0.0,
+            "latency": 0.12,
+            "device_load": 0.03875,
+            "load_imbalance": 0.078567,
+            "max_node_utilization": 0.25,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 4
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.023,
+            "memory_gb": 0.007,
+            "gpu_memory_gb": 0.25,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.134198,
+          "components": {
+            "network_traffic": 0.01,
+            "wan_traffic": 0.0,
+            "latency": 0.12,
+            "device_load": 0.03875,
+            "load_imbalance": 0.078567,
+            "max_node_utilization": 0.25,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 4,
+          "num_variables": 90,
+          "num_constraints": 210,
+          "oa_iterations": 2,
+          "lower_bound": 2.1341979643649807,
+          "gap": 2.05356629806161e-07,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": false
+        },
+        "solver_info": {
+          "status": "optimal",
+          "solver_status": 0,
+          "solver": "OR-Tools SCIP",
+          "time_limited": false,
+          "oa_iterations": 2,
+          "lower_bound": 2.1341979643649807,
+          "upper_bound": 2.134198402636772,
+          "gap": 2.05356629806161e-07,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 4467.700800043531,
+          "num_variables": 90,
+          "num_constraints": 210,
+          "candidate_space": 4,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.023,
+            "memory_gb": 0.007,
+            "gpu_memory_gb": 0.25,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m3_N8",
+      "application": "synthetic_m3_n8_s20264161",
+      "m": 3,
+      "N": 8,
+      "seed": 20264161,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.25836522801643785,
+        "score_reported": 0.2584,
+        "time_s": 0.06358409998938441,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 144,
+        "candidate_space": 144,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ],
+          "U3": [
+            "edge_3"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.25836522801643785,
+        "score_reported": 0.258365,
+        "time_s": 13.602069000015035,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 144,
+        "num_variables": 152,
+        "num_constraints": 415,
+        "oa_iterations": 9,
+        "lower_bound": 0.25836522801643724,
+        "gap": 6.106226635438361e-16,
+        "time_limited": false,
+        "solver_status": "optimal",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ],
+          "U3": [
+            "edge_4"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": false,
+        "speedup_proposed_over_ilp": 0.004674590313379099,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.2584,
+          "score_before_replication": 0.2584,
+          "components": {
+            "network_traffic": 0.03,
+            "wan_traffic": 0.0,
+            "latency": 0.36,
+            "device_load": 0.03875,
+            "load_imbalance": 0.006077,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 144
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ],
+          "U3": [
+            "edge_3"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_3": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          },
+          "edge_2": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_2": 0.02,
+          "edge_link_3": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.258365,
+          "components": {
+            "network_traffic": 0.03,
+            "wan_traffic": 0.0,
+            "latency": 0.36,
+            "device_load": 0.03875,
+            "load_imbalance": 0.006077,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 144,
+          "num_variables": 152,
+          "num_constraints": 415,
+          "oa_iterations": 9,
+          "lower_bound": 0.25836522801643724,
+          "gap": 6.106226635438361e-16,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": false
+        },
+        "solver_info": {
+          "status": "optimal",
+          "solver_status": 0,
+          "solver": "OR-Tools SCIP",
+          "time_limited": false,
+          "oa_iterations": 9,
+          "lower_bound": 0.25836522801643724,
+          "upper_bound": 0.25836522801643785,
+          "gap": 6.106226635438361e-16,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 13593.999500037171,
+          "num_variables": 152,
+          "num_constraints": 415,
+          "candidate_space": 144,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1,
+            "U3": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ],
+          "U3": [
+            "edge_4"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_4": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          },
+          "edge_2": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_2": 0.02,
+          "edge_link_4": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m4_N8",
+      "application": "synthetic_m4_n8_s20265170",
+      "m": 4,
+      "N": 8,
+      "seed": 20265170,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.134198402636772,
+        "score_reported": 2.1342,
+        "time_s": 0.09712719998788089,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 192,
+        "candidate_space": 192,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.134198402636772,
+        "score_reported": 2.134198,
+        "time_s": 8.489459500066005,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 192,
+        "num_variables": 140,
+        "num_constraints": 375,
+        "oa_iterations": 3,
+        "lower_bound": 2.1341984026367737,
+        "gap": 0.0,
+        "time_limited": false,
+        "solver_status": "optimal",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": true,
+        "speedup_proposed_over_ilp": 0.01144091682010212,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.1342,
+          "score_before_replication": 2.1342,
+          "components": {
+            "network_traffic": 0.01,
+            "wan_traffic": 0.0,
+            "latency": 0.12,
+            "device_load": 0.03875,
+            "load_imbalance": 0.078567,
+            "max_node_utilization": 0.25,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 192
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.042,
+            "memory_gb": 0.012,
+            "gpu_memory_gb": 0.25,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.134198,
+          "components": {
+            "network_traffic": 0.01,
+            "wan_traffic": 0.0,
+            "latency": 0.12,
+            "device_load": 0.03875,
+            "load_imbalance": 0.078567,
+            "max_node_utilization": 0.25,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 192,
+          "num_variables": 140,
+          "num_constraints": 375,
+          "oa_iterations": 3,
+          "lower_bound": 2.1341984026367737,
+          "gap": 0.0,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": false
+        },
+        "solver_info": {
+          "status": "optimal",
+          "solver_status": 0,
+          "solver": "OR-Tools SCIP",
+          "time_limited": false,
+          "oa_iterations": 3,
+          "lower_bound": 2.1341984026367737,
+          "upper_bound": 2.134198402636772,
+          "gap": 0.0,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 8481.633199960925,
+          "num_variables": 140,
+          "num_constraints": 375,
+          "candidate_space": 192,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1,
+            "U3": 1,
+            "U4": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.042,
+            "memory_gb": 0.012,
+            "gpu_memory_gb": 0.25,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m2_N16",
+      "application": "synthetic_m2_n16_s20263160",
+      "m": 2,
+      "N": 16,
+      "seed": 20263160,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.19579579226870628,
+        "score_reported": 0.1958,
+        "time_s": 0.0727652000496164,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 136,
+        "candidate_space": 136,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.19579579226870628,
+        "score_reported": 0.195796,
+        "time_s": 59.838545199949294,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 136,
+        "num_variables": 312,
+        "num_constraints": 934,
+        "oa_iterations": 9,
+        "lower_bound": 0.10816250000000029,
+        "gap": 0.08763329226870599,
+        "time_limited": true,
+        "solver_status": "feasible_time_limit",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_8"
+          ],
+          "U2": [
+            "edge_6"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": false,
+        "speedup_proposed_over_ilp": 0.0012160255535369876,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.1958,
+          "score_before_replication": 0.1958,
+          "components": {
+            "network_traffic": 0.02,
+            "wan_traffic": 0.0,
+            "latency": 0.24,
+            "device_load": 0.03875,
+            "load_imbalance": 0.004153,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 136
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_2": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_2": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.195796,
+          "components": {
+            "network_traffic": 0.02,
+            "wan_traffic": 0.0,
+            "latency": 0.24,
+            "device_load": 0.03875,
+            "load_imbalance": 0.004153,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 136,
+          "num_variables": 312,
+          "num_constraints": 934,
+          "oa_iterations": 9,
+          "lower_bound": 0.10816250000000029,
+          "gap": 0.08763329226870599,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": true
+        },
+        "solver_info": {
+          "status": "feasible_time_limit",
+          "solver_status": 1,
+          "solver": "OR-Tools SCIP",
+          "time_limited": true,
+          "oa_iterations": 9,
+          "lower_bound": 0.10816250000000029,
+          "upper_bound": 0.19579579226870628,
+          "gap": 0.08763329226870599,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 59747.75590002537,
+          "num_variables": 312,
+          "num_constraints": 934,
+          "candidate_space": 136,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_8"
+          ],
+          "U2": [
+            "edge_6"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_8": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_6": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_6": 0.01,
+          "edge_link_8": 0.02,
+          "anchor_link": 0.01
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m3_N16",
+      "application": "synthetic_m3_n16_s20264169",
+      "m": 3,
+      "N": 16,
+      "seed": 20264169,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.2351145418416633,
+        "score_reported": 0.2351,
+        "time_s": 0.5816521999659017,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 1088,
+        "candidate_space": 1088,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ],
+          "U3": [
+            "edge_3"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.2351145418416633,
+        "score_reported": 0.235115,
+        "time_s": 60.36561709991656,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 1088,
+        "num_variables": 378,
+        "num_constraints": 1161,
+        "oa_iterations": 9,
+        "lower_bound": 0.1276937500000003,
+        "gap": 0.107420791841663,
+        "time_limited": true,
+        "solver_status": "feasible_time_limit",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_8"
+          ],
+          "U2": [
+            "edge_6"
+          ],
+          "U3": [
+            "edge_2"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": false,
+        "speedup_proposed_over_ilp": 0.00963548834435266,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.2351,
+          "score_before_replication": 0.2351,
+          "components": {
+            "network_traffic": 0.03,
+            "wan_traffic": 0.0,
+            "latency": 0.36,
+            "device_load": 0.03875,
+            "load_imbalance": 0.004914,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 1088
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ],
+          "U3": [
+            "edge_3"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_3": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          },
+          "edge_2": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_2": 0.02,
+          "edge_link_3": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.235115,
+          "components": {
+            "network_traffic": 0.03,
+            "wan_traffic": 0.0,
+            "latency": 0.36,
+            "device_load": 0.03875,
+            "load_imbalance": 0.004914,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 1088,
+          "num_variables": 378,
+          "num_constraints": 1161,
+          "oa_iterations": 9,
+          "lower_bound": 0.1276937500000003,
+          "gap": 0.107420791841663,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": true
+        },
+        "solver_info": {
+          "status": "feasible_time_limit",
+          "solver_status": 1,
+          "solver": "OR-Tools SCIP",
+          "time_limited": true,
+          "oa_iterations": 9,
+          "lower_bound": 0.1276937500000003,
+          "upper_bound": 0.2351145418416633,
+          "gap": 0.107420791841663,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 60321.306199999526,
+          "num_variables": 378,
+          "num_constraints": 1161,
+          "candidate_space": 1088,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1,
+            "U3": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_8"
+          ],
+          "U2": [
+            "edge_6"
+          ],
+          "U3": [
+            "edge_2"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_8": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_6": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_2": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_2": 0.01,
+          "edge_link_6": 0.02,
+          "edge_link_8": 0.02,
+          "anchor_link": 0.01
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m4_N16",
+      "application": "synthetic_m4_n16_s20265178",
+      "m": 4,
+      "N": 16,
+      "seed": 20265178,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.27029080155359525,
+        "score_reported": 0.2703,
+        "time_s": 25.989058700040914,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 83521,
+        "candidate_space": 83521,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ],
+          "U3": [
+            "edge_3"
+          ],
+          "U4": [
+            "edge_4"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.27029080155359525,
+        "score_reported": 0.270291,
+        "time_s": 60.002131600049324,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 83521,
+        "num_variables": 1056,
+        "num_constraints": 3742,
+        "oa_iterations": 5,
+        "lower_bound": 0.13226250000000028,
+        "gap": 0.13802830155359497,
+        "time_limited": true,
+        "solver_status": "feasible_time_limit",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_7"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_4"
+          ],
+          "U4": [
+            "edge_6"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": false,
+        "speedup_proposed_over_ilp": 0.43313559046991507,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.2703,
+          "score_before_replication": 0.2703,
+          "components": {
+            "network_traffic": 0.04,
+            "wan_traffic": 0.0,
+            "latency": 0.48,
+            "device_load": 0.03875,
+            "load_imbalance": 0.005468,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 83521
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ],
+          "U3": [
+            "edge_3"
+          ],
+          "U4": [
+            "edge_4"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "edge_4": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          },
+          "edge_2": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_1": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_3": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_2": 0.02,
+          "edge_link_3": 0.02,
+          "edge_link_4": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.270291,
+          "components": {
+            "network_traffic": 0.04,
+            "wan_traffic": 0.0,
+            "latency": 0.48,
+            "device_load": 0.03875,
+            "load_imbalance": 0.005468,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 83521,
+          "num_variables": 1056,
+          "num_constraints": 3742,
+          "oa_iterations": 5,
+          "lower_bound": 0.13226250000000028,
+          "gap": 0.13802830155359497,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": true
+        },
+        "solver_info": {
+          "status": "feasible_time_limit",
+          "solver_status": 1,
+          "solver": "OR-Tools SCIP",
+          "time_limited": true,
+          "oa_iterations": 5,
+          "lower_bound": 0.13226250000000028,
+          "upper_bound": 0.27029080155359525,
+          "gap": 0.13802830155359497,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 59962.42980007082,
+          "num_variables": 1056,
+          "num_constraints": 3742,
+          "candidate_space": 83521,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1,
+            "U3": 1,
+            "U4": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_7"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_4"
+          ],
+          "U4": [
+            "edge_6"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "edge_4": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_1": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_7": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_6": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_4": 0.02,
+          "edge_link_6": 0.01,
+          "edge_link_7": 0.02,
+          "anchor_link": 0.01
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m5_N16",
+      "application": "synthetic_m5_n16_s20266187",
+      "m": 5,
+      "N": 16,
+      "seed": 20266187,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.246098698544606,
+        "score_reported": 2.2461,
+        "time_s": 4.660460300045088,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 9248,
+        "candidate_space": 9248,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_5"
+          ],
+          "U4": [
+            "edge_1"
+          ],
+          "U5": [
+            "edge_1"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.246098698544606,
+        "score_reported": 2.246099,
+        "time_s": 60.32260880002286,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 9248,
+        "num_variables": 464,
+        "num_constraints": 1486,
+        "oa_iterations": 2,
+        "lower_bound": 0.6351500000000003,
+        "gap": 0.7172207969259964,
+        "time_limited": true,
+        "solver_status": "feasible_time_limit",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_5"
+          ],
+          "U2": [
+            "edge_5"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ],
+          "U5": [
+            "edge_5"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": false,
+        "speedup_proposed_over_ilp": 0.07725893148114843,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.2461,
+          "score_before_replication": 2.2461,
+          "components": {
+            "network_traffic": 0.04,
+            "wan_traffic": 0.0,
+            "latency": 0.48,
+            "device_load": 0.03875,
+            "load_imbalance": 0.080547,
+            "max_node_utilization": 0.25,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 9248
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_5"
+          ],
+          "U4": [
+            "edge_1"
+          ],
+          "U5": [
+            "edge_1"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.042,
+            "memory_gb": 0.012,
+            "gpu_memory_gb": 0.25,
+            "storage_gb": 0.001
+          },
+          "edge_5": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "gpu_memory_gb": 0.25
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.04,
+          "edge_link_5": 0.02,
+          "anchor_link": 0.02
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.246099,
+          "components": {
+            "network_traffic": 0.04,
+            "wan_traffic": 0.0,
+            "latency": 0.48,
+            "device_load": 0.03875,
+            "load_imbalance": 0.080547,
+            "max_node_utilization": 0.25,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 9248,
+          "num_variables": 464,
+          "num_constraints": 1486,
+          "oa_iterations": 2,
+          "lower_bound": 0.6351500000000003,
+          "gap": 0.7172207969259964,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": true
+        },
+        "solver_info": {
+          "status": "feasible_time_limit",
+          "solver_status": 1,
+          "solver": "OR-Tools SCIP",
+          "time_limited": true,
+          "oa_iterations": 2,
+          "lower_bound": 0.6351500000000003,
+          "upper_bound": 2.246098698544606,
+          "gap": 0.7172207969259964,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 60296.33030004334,
+          "num_variables": 464,
+          "num_constraints": 1486,
+          "candidate_space": 9248,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1,
+            "U3": 1,
+            "U4": 1,
+            "U5": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_5"
+          ],
+          "U2": [
+            "edge_5"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ],
+          "U5": [
+            "edge_5"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.023,
+            "memory_gb": 0.007,
+            "gpu_memory_gb": 0.25
+          },
+          "edge_5": {
+            "cpu_cores": 0.032,
+            "memory_gb": 0.009,
+            "gpu_memory_gb": 0.25,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_5": 0.04,
+          "anchor_link": 0.02
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m2_N24",
+      "application": "synthetic_m2_n24_s20263168",
+      "m": 2,
+      "N": 24,
+      "seed": 20263168,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.20677402795097932,
+        "score_reported": 0.2068,
+        "time_s": 0.19656559999566525,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 300,
+        "candidate_space": 300,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.20677402795097932,
+        "score_reported": 0.206774,
+        "time_s": 60.85624269989785,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 300,
+        "num_variables": 580,
+        "num_constraints": 1838,
+        "oa_iterations": 13,
+        "lower_bound": 0.13226250000000028,
+        "gap": 0.07451152795097904,
+        "time_limited": true,
+        "solver_status": "feasible_time_limit",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_5"
+          ],
+          "U2": [
+            "edge_11"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 0.0,
+        "score_ratio": 1.0,
+        "same_placement": false,
+        "speedup_proposed_over_ilp": 0.003229998949573586,
+        "winner": "tie"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.2068,
+          "score_before_replication": 0.2068,
+          "components": {
+            "network_traffic": 0.03,
+            "wan_traffic": 0.0,
+            "latency": 0.36,
+            "device_load": 0.03875,
+            "load_imbalance": 0.003497,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 300
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_2"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          },
+          "edge_2": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_2": 0.02,
+          "anchor_link": 0.02
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.206774,
+          "components": {
+            "network_traffic": 0.03,
+            "wan_traffic": 0.0,
+            "latency": 0.36,
+            "device_load": 0.03875,
+            "load_imbalance": 0.003497,
+            "max_node_utilization": 0.012891,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 300,
+          "num_variables": 580,
+          "num_constraints": 1838,
+          "oa_iterations": 13,
+          "lower_bound": 0.13226250000000028,
+          "gap": 0.07451152795097904,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": true
+        },
+        "solver_info": {
+          "status": "feasible_time_limit",
+          "solver_status": 1,
+          "solver": "OR-Tools SCIP",
+          "time_limited": true,
+          "oa_iterations": 13,
+          "lower_bound": 0.13226250000000028,
+          "upper_bound": 0.20677402795097932,
+          "gap": 0.07451152795097904,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 60774.19010002632,
+          "num_variables": 580,
+          "num_constraints": 1838,
+          "candidate_space": 300,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_5"
+          ],
+          "U2": [
+            "edge_11"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_11": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "storage_gb": 0.001
+          },
+          "edge_5": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_5": 0.02,
+          "edge_link_11": 0.02,
+          "anchor_link": 0.02
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m4_N24",
+      "application": "synthetic_m4_n24_s20265186",
+      "m": 4,
+      "N": 24,
+      "seed": 20265186,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.27929223094414546,
+        "score_reported": 0.2793,
+        "time_s": 8.450987500022165,
+        "search_method": "exhaustive",
+        "configurations_evaluated": 20736,
+        "candidate_space": 20736,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_2"
+          ],
+          "U4": [
+            "edge_2"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 0.31256555763786453,
+        "score_reported": 0.312566,
+        "time_s": 59.48977119999472,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 20736,
+        "num_variables": 797,
+        "num_constraints": 2707,
+        "oa_iterations": 5,
+        "lower_bound": 0.14722500000000027,
+        "gap": 0.16534055763786426,
+        "time_limited": true,
+        "solver_status": "feasible_time_limit",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": 11.913445132805457,
+        "score_ratio": 1.1191344513280546,
+        "same_placement": false,
+        "speedup_proposed_over_ilp": 0.14205782489247354,
+        "winner": "proposed"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.2793,
+          "score_before_replication": 0.2793,
+          "components": {
+            "network_traffic": 0.03,
+            "wan_traffic": 0.0,
+            "latency": 0.36,
+            "device_load": 0.03875,
+            "load_imbalance": 0.006146,
+            "max_node_utilization": 0.022656,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "exhaustive",
+          "configurations_evaluated": 20736
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_2"
+          ],
+          "U4": [
+            "edge_2"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.023,
+            "memory_gb": 0.007
+          },
+          "edge_2": {
+            "cpu_cores": 0.023,
+            "memory_gb": 0.007,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.03,
+          "edge_link_2": 0.02,
+          "anchor_link": 0.01
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 0.312566,
+          "components": {
+            "network_traffic": 0.01,
+            "wan_traffic": 0.0,
+            "latency": 0.12,
+            "device_load": 0.03875,
+            "load_imbalance": 0.008267,
+            "max_node_utilization": 0.042188,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 20736,
+          "num_variables": 797,
+          "num_constraints": 2707,
+          "oa_iterations": 5,
+          "lower_bound": 0.14722500000000027,
+          "gap": 0.16534055763786426,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": true
+        },
+        "solver_info": {
+          "status": "feasible_time_limit",
+          "solver_status": 1,
+          "solver": "OR-Tools SCIP",
+          "time_limited": true,
+          "oa_iterations": 5,
+          "lower_bound": 0.14722500000000027,
+          "upper_bound": 0.31256555763786453,
+          "gap": 0.16534055763786426,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 59464.85650003888,
+          "num_variables": 797,
+          "num_constraints": 2707,
+          "candidate_space": 20736,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1,
+            "U3": 1,
+            "U4": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.042,
+            "memory_gb": 0.012,
+            "storage_gb": 0.001
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.01,
+          "anchor_link": 0.01
+        },
+        "replication_notes": {}
+      }
+    },
+    {
+      "suite": "synthetic",
+      "case": "m6_N16",
+      "application": "synthetic_m6_n16_s20267196",
+      "m": 6,
+      "N": 16,
+      "seed": 20267196,
+      "repetition": 0,
+      "proposed": {
+        "planner": "proposed",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.2393818485012305,
+        "score_reported": 2.2394,
+        "time_s": 0.1025542999850586,
+        "search_method": "greedy+local_search",
+        "configurations_evaluated": 229,
+        "candidate_space": 462400,
+        "num_variables": null,
+        "num_constraints": null,
+        "oa_iterations": null,
+        "lower_bound": null,
+        "gap": null,
+        "time_limited": null,
+        "solver_status": null,
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_2"
+          ],
+          "U4": [
+            "edge_2"
+          ],
+          "U5": [
+            "edge_2"
+          ],
+          "U6": [
+            "edge_5"
+          ]
+        }
+      },
+      "ilp": {
+        "planner": "ilp",
+        "status": "feasible",
+        "feasible": true,
+        "score": 2.221998698544606,
+        "score_reported": 2.221999,
+        "time_s": 59.88813520001713,
+        "search_method": "ILP",
+        "configurations_evaluated": null,
+        "candidate_space": 462400,
+        "num_variables": 629,
+        "num_constraints": 2100,
+        "oa_iterations": 3,
+        "lower_bound": 1.5357499999999995,
+        "gap": 0.3088429795184374,
+        "time_limited": true,
+        "solver_status": "feasible_time_limit",
+        "resource_violations": 0,
+        "link_violations": 0,
+        "violations": [],
+        "placement": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_5"
+          ],
+          "U2": [
+            "edge_5"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ],
+          "U5": [
+            "edge_1"
+          ],
+          "U6": [
+            "edge_1"
+          ]
+        }
+      },
+      "comparison": {
+        "score_gap_pct": -0.7762476939008309,
+        "score_ratio": 0.9922375230609917,
+        "same_placement": false,
+        "speedup_proposed_over_ilp": 0.0017124310122955584,
+        "winner": "ilp"
+      },
+      "proposed_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.2394,
+          "score_before_replication": 2.2394,
+          "components": {
+            "network_traffic": 0.04,
+            "wan_traffic": 0.0,
+            "latency": 0.48,
+            "device_load": 0.03875,
+            "load_imbalance": 0.080212,
+            "max_node_utilization": 0.25,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "greedy+local_search",
+          "configurations_evaluated": 229
+        },
+        "solver_info": null,
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_1"
+          ],
+          "U2": [
+            "edge_1"
+          ],
+          "U3": [
+            "edge_2"
+          ],
+          "U4": [
+            "edge_2"
+          ],
+          "U5": [
+            "edge_2"
+          ],
+          "U6": [
+            "edge_5"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.023,
+            "memory_gb": 0.007,
+            "gpu_memory_gb": 0.25
+          },
+          "edge_5": {
+            "cpu_cores": 0.013,
+            "memory_gb": 0.004,
+            "gpu_memory_gb": 0.25,
+            "storage_gb": 0.001
+          },
+          "edge_2": {
+            "cpu_cores": 0.032,
+            "memory_gb": 0.009
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_2": 0.03,
+          "edge_link_5": 0.01,
+          "anchor_link": 0.02
+        },
+        "replication_notes": []
+      },
+      "ilp_plan": {
+        "status": "feasible",
+        "objective": {
+          "score": 2.221999,
+          "components": {
+            "network_traffic": 0.03,
+            "wan_traffic": 0.0,
+            "latency": 0.36,
+            "device_load": 0.03875,
+            "load_imbalance": 0.080547,
+            "max_node_utilization": 0.25,
+            "cloud_usage": 0,
+            "assumption_risk": 0,
+            "availability_shortfall": 0.0
+          }
+        },
+        "search": {
+          "method": "ILP",
+          "configurations_evaluated": null,
+          "candidate_space": 462400,
+          "num_variables": 629,
+          "num_constraints": 2100,
+          "oa_iterations": 3,
+          "lower_bound": 1.5357499999999995,
+          "gap": 0.3088429795184374,
+          "gap_basis": "oa_master_lower_bound",
+          "time_limited": true
+        },
+        "solver_info": {
+          "status": "feasible_time_limit",
+          "solver_status": 1,
+          "solver": "OR-Tools SCIP",
+          "time_limited": true,
+          "oa_iterations": 3,
+          "lower_bound": 1.5357499999999995,
+          "upper_bound": 2.221998698544606,
+          "gap": 0.3088429795184374,
+          "gap_basis": "oa_master_lower_bound",
+          "wall_time_ms": 59860.20830005873,
+          "num_variables": 629,
+          "num_constraints": 2100,
+          "candidate_space": 462400,
+          "replica_targets": {
+            "U1": 1,
+            "U2": 1,
+            "U3": 1,
+            "U4": 1,
+            "U5": 1,
+            "U6": 1
+          },
+          "replication_notes": {},
+          "objective_components_in_model": [
+            "network_traffic",
+            "wan_traffic",
+            "latency",
+            "device_load",
+            "load_imbalance",
+            "cloud_usage",
+            "assumption_risk",
+            "availability_shortfall",
+            "max_node_utilization"
+          ]
+        },
+        "placements": {
+          "U0": [
+            "anchor_node"
+          ],
+          "U1": [
+            "edge_5"
+          ],
+          "U2": [
+            "edge_5"
+          ],
+          "U3": [
+            "edge_1"
+          ],
+          "U4": [
+            "edge_1"
+          ],
+          "U5": [
+            "edge_1"
+          ],
+          "U6": [
+            "edge_1"
+          ]
+        },
+        "violations": [],
+        "node_utilization": {
+          "anchor_node": {
+            "cpu_cores": 0.039,
+            "memory_gb": 0.038
+          },
+          "edge_1": {
+            "cpu_cores": 0.042,
+            "memory_gb": 0.012,
+            "gpu_memory_gb": 0.25,
+            "storage_gb": 0.001
+          },
+          "edge_5": {
+            "cpu_cores": 0.023,
+            "memory_gb": 0.007,
+            "gpu_memory_gb": 0.25
+          }
+        },
+        "link_load_mbps": {
+          "edge_link_1": 0.02,
+          "edge_link_5": 0.02,
+          "anchor_link": 0.02
+        },
+        "replication_notes": {}
+      }
+    }
+  ]
+}

@@ -1,0 +1,3768 @@
+{
+  "baseline_valid": true,
+  "descriptors": {
+    "smart_surveillance": {
+      "U1": [
+        "operator_pc"
+      ],
+      "U2": [
+        "operator_pc"
+      ],
+      "U3": [
+        "operator_pc"
+      ],
+      "U4": [
+        "edge_1"
+      ],
+      "U5": [
+        "edge_1"
+      ],
+      "U6": [
+        "edge_1"
+      ],
+      "U7": [
+        "edge_3",
+        "edge_2"
+      ]
+    },
+    "smart_agriculture_iot": {
+      "U1": [
+        "agri_arduino"
+      ],
+      "U2": [
+        "agri_arduino"
+      ],
+      "U3": [
+        "agri_arduino"
+      ],
+      "U4": [
+        "agri_phone"
+      ],
+      "U5": [
+        "agri_phone"
+      ],
+      "U6": [
+        "agri_phone"
+      ]
+    },
+    "crop_monitoring": {
+      "U1": [
+        "crop_sensor"
+      ],
+      "U2": [
+        "edge_5"
+      ],
+      "U3": [
+        "edge_5",
+        "edge_4"
+      ],
+      "U4": [
+        "edge_5",
+        "edge_4"
+      ]
+    }
+  },
+  "total_mutants": 256,
+  "detected": 256,
+  "targeted": 256,
+  "detection_rate": 1.0,
+  "targeted_rate": 1.0,
+  "mean_additional_checks": 1.14453125,
+  "classes": [
+    {
+      "id": "V1",
+      "name": "completeness",
+      "mutants": 17,
+      "detected": 17,
+      "targeted": 17,
+      "untargeted": []
+    },
+    {
+      "id": "V2",
+      "name": "anchoring",
+      "mutants": 112,
+      "detected": 112,
+      "targeted": 112,
+      "untargeted": []
+    },
+    {
+      "id": "V3",
+      "name": "follower co-location",
+      "mutants": 14,
+      "detected": 14,
+      "targeted": 14,
+      "untargeted": []
+    },
+    {
+      "id": "V4",
+      "name": "host eligibility",
+      "mutants": 27,
+      "detected": 27,
+      "targeted": 27,
+      "untargeted": []
+    },
+    {
+      "id": "V5",
+      "name": "GPU requirement",
+      "mutants": 14,
+      "detected": 14,
+      "targeted": 14,
+      "untargeted": []
+    },
+    {
+      "id": "V6",
+      "name": "network proximity",
+      "mutants": 46,
+      "detected": 46,
+      "targeted": 46,
+      "untargeted": []
+    },
+    {
+      "id": "V7",
+      "name": "replication",
+      "mutants": 20,
+      "detected": 20,
+      "targeted": 20,
+      "untargeted": []
+    },
+    {
+      "id": "V10",
+      "name": "hardware edge",
+      "mutants": 3,
+      "detected": 3,
+      "targeted": 3,
+      "untargeted": []
+    },
+    {
+      "id": "J2",
+      "name": "link bandwidth",
+      "mutants": 3,
+      "detected": 3,
+      "targeted": 3,
+      "untargeted": []
+    }
+  ],
+  "mutants": [
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to agri_arduino",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['agri_arduino']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to agri_phone",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['agri_phone']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to crop_sensor",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['crop_sensor']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_2",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_2']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_3",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_3']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_4",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_4']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_5",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_5']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_6",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_6']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_7",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_7']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_8",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_8']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_9",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_9']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to edge_10",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['edge_10']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U1 moved from anchor operator_pc to cloud_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U1 must run only on operator_pc (anchor A1), found ['cloud_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to agri_arduino",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['agri_arduino']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to agri_phone",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['agri_phone']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to crop_sensor",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['crop_sensor']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_2",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_2']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_3",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_3']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_4",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_4']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_5",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_5']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_6",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_6']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_7",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_7']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_8",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_8']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_9",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_9']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to edge_10",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['edge_10']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_surveillance",
+      "description": "U2 moved from anchor operator_pc to cloud_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U2 must run only on operator_pc (anchor A1), found ['cloud_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to operator_pc",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['operator_pc']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to agri_phone",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['agri_phone']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to crop_sensor",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['crop_sensor']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_2",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_2']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_3",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_3']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_4",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_4']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_5",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_5']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_6",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_6']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_7",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_7']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_8",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_8']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_9",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_9']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to edge_10",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['edge_10']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U1 moved from anchor agri_arduino to cloud_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on agri_arduino (anchor A1), found ['cloud_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to operator_pc",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['operator_pc']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to agri_phone",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['agri_phone']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to crop_sensor",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['crop_sensor']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_2",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_2']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_3",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_3']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_4",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_4']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_5",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_5']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_6",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_6']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_7",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_7']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_8",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_8']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_9",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_9']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to edge_10",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_10']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved from anchor agri_arduino to cloud_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['cloud_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to operator_pc",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['operator_pc']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to agri_phone",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['agri_phone']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to crop_sensor",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['crop_sensor']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_2",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_2']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_3",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_3']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_4",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_4']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_5",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_5']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_6",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_6']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_7",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_7']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_8",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_8']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_9",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_9']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to edge_10",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_10']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U3 moved from anchor agri_arduino to cloud_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['cloud_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to operator_pc",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['operator_pc']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to agri_arduino",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['agri_arduino']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to crop_sensor",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['crop_sensor']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_2",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_2']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_3",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_3']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_4",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_4']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_5",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_5']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_6",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_6']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_7",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_7']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_8",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_8']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_9",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_9']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to edge_10",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['edge_10']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U4 moved from anchor agri_phone to cloud_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U4 must run only on agri_phone (anchor A2), found ['cloud_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to operator_pc",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['operator_pc']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to agri_arduino",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['agri_arduino']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to crop_sensor",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['crop_sensor']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_2",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_2']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_3",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_3']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_4",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_4']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_5",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_5']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_6",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_6']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_7",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_7']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_8",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_8']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_9",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_9']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to edge_10",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U6 must run only on agri_phone (anchor A2), found ['edge_10']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "smart_agriculture_iot",
+      "description": "U6 moved from anchor agri_phone to cloud_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2",
+        "V6"
+      ],
+      "first_violation": "U5 on agri_phone must be regional with U6 on cloud_1"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to operator_pc",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['operator_pc']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to agri_arduino",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['agri_arduino']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to agri_phone",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['agri_phone']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_1']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_2",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_2']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_3",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_3']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_4",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_4']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_5",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_5']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_6",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_6']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_7",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_7']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_8",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_8']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_9",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_9']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to edge_10",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['edge_10']"
+    },
+    {
+      "class": "V2",
+      "class_name": "anchoring",
+      "application": "crop_monitoring",
+      "description": "U1 moved from anchor crop_sensor to cloud_1",
+      "expected": "V2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V2"
+      ],
+      "first_violation": "U1 must run only on crop_sensor (anchor A1), found ['cloud_1']"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U3 moved to agri_arduino (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V4",
+        "V6"
+      ],
+      "first_violation": "U3 on agri_arduino: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U3 moved to agri_phone (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V4",
+        "V6"
+      ],
+      "first_violation": "U3 on agri_phone: local device of another user/application"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U3 moved to crop_sensor (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V4",
+        "V6"
+      ],
+      "first_violation": "U3 on crop_sensor: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U5 moved to agri_arduino (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['agri_arduino', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U5 moved to agri_phone (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['agri_phone', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U5 moved to crop_sensor (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['crop_sensor', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U6 moved to agri_arduino (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['agri_arduino', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U6 moved to agri_phone (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['agri_phone', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U6 moved to crop_sensor (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['crop_sensor', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U7 moved to agri_arduino (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U7 on agri_arduino: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U7 moved to agri_phone (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U7 on agri_phone: local device of another user/application"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_surveillance",
+      "description": "U7 moved to crop_sensor (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U7 on crop_sensor: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_agriculture_iot",
+      "description": "U5 moved to operator_pc (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4"
+      ],
+      "first_violation": "U5 on operator_pc: local device of another user/application"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_agriculture_iot",
+      "description": "U5 moved to agri_arduino (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4"
+      ],
+      "first_violation": "U5 on agri_arduino: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "smart_agriculture_iot",
+      "description": "U5 moved to crop_sensor (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4"
+      ],
+      "first_violation": "U5 on crop_sensor: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U2 moved to operator_pc (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4"
+      ],
+      "first_violation": "U2 on operator_pc: local device of another user/application"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U2 moved to agri_arduino (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4"
+      ],
+      "first_violation": "U2 on agri_arduino: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U2 moved to agri_phone (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V4"
+      ],
+      "first_violation": "U2 on agri_phone: local device of another user/application"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U2 moved to crop_sensor (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4"
+      ],
+      "first_violation": "U2 on crop_sensor: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U3 moved to operator_pc (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U3 on operator_pc: local device of another user/application"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U3 moved to agri_arduino (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U3 on agri_arduino: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U3 moved to agri_phone (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U3 on agri_phone: local device of another user/application"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U3 moved to crop_sensor (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U3 on crop_sensor: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U4 moved to operator_pc (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U4 on operator_pc: local device of another user/application"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U4 moved to agri_arduino (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U4 on agri_arduino: non-comparable device"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U4 moved to agri_phone (local device of another user/application)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U4 on agri_phone: local device of another user/application"
+    },
+    {
+      "class": "V4",
+      "class_name": "host eligibility",
+      "application": "crop_monitoring",
+      "description": "U4 moved to crop_sensor (non-comparable node)",
+      "expected": "V4",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V4",
+        "V7"
+      ],
+      "first_violation": "U4 on crop_sensor: non-comparable device"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U5 (needs 2 GB GPU) moved to edge_2 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_2'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U5 (needs 2 GB GPU) moved to edge_4 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_4'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U5 (needs 2 GB GPU) moved to edge_5 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_5'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U5 (needs 2 GB GPU) moved to edge_6 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_6'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U5 (needs 2 GB GPU) moved to edge_8 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_8'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U5 (needs 2 GB GPU) moved to edge_9 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_9'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U5 (needs 2 GB GPU) moved to edge_10 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_10'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U6 (needs 2 GB GPU) moved to edge_2 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_2'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U6 (needs 2 GB GPU) moved to edge_4 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_4'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U6 (needs 2 GB GPU) moved to edge_5 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_5'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U6 (needs 2 GB GPU) moved to edge_6 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_6'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U6 (needs 2 GB GPU) moved to edge_8 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_8'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U6 (needs 2 GB GPU) moved to edge_9 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_9'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V5",
+      "class_name": "GPU requirement",
+      "application": "smart_surveillance",
+      "description": "U6 (needs 2 GB GPU) moved to edge_10 (no GPU)",
+      "expected": "V5",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_10'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to agri_arduino, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V4",
+        "V6"
+      ],
+      "first_violation": "U3 on agri_arduino: non-comparable device"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to agri_phone, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V4",
+        "V6"
+      ],
+      "first_violation": "U3 on agri_phone: local device of another user/application"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to crop_sensor, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V4",
+        "V6"
+      ],
+      "first_violation": "U3 on crop_sensor: non-comparable device"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_4, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_4 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_5, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_5 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_6, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_6 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_7, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_7 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_8, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_8 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_9, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_9 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_10, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_10 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to cloud_1, breaking same_site proximity with U2",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on cloud_1 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to agri_arduino, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V4",
+        "V6"
+      ],
+      "first_violation": "U3 on agri_arduino: non-comparable device"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to agri_phone, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V4",
+        "V6"
+      ],
+      "first_violation": "U3 on agri_phone: local device of another user/application"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to crop_sensor, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V4",
+        "V6"
+      ],
+      "first_violation": "U3 on crop_sensor: non-comparable device"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_4, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_4 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_5, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_5 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_6, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_6 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_7, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_7 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_8, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_8 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_9, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_9 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to edge_10, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on edge_10 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U3 moved to cloud_1, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V6"
+      ],
+      "first_violation": "U3 on cloud_1 must be same_site with U2 on operator_pc"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to agri_arduino, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['agri_arduino', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to agri_phone, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['agri_phone', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to crop_sensor, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['crop_sensor', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to edge_4, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_4'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to edge_5, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J2",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_5'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to edge_6, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_6'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to edge_7, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_7'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to edge_8, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_8'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to edge_9, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_9'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to edge_10, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_10'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U5 moved to cloud_1, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['cloud_1', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to agri_arduino, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['agri_arduino', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to agri_phone, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['agri_phone', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to crop_sensor, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2",
+        "V3",
+        "V4",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['crop_sensor', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to edge_4, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_4'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to edge_5, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_5'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to edge_6, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_6'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to edge_7, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_7'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to edge_8, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_8'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to edge_9, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_9'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to edge_10, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_10'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_surveillance",
+      "description": "U6 moved to cloud_1, breaking same_site proximity with U1",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3",
+        "V6"
+      ],
+      "first_violation": "U4 must be on ['cloud_1', 'edge_1'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_agriculture_iot",
+      "description": "U5 moved to cloud_1, breaking regional proximity with U4",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V6"
+      ],
+      "first_violation": "U5 on cloud_1 must be regional with U4 on agri_phone"
+    },
+    {
+      "class": "V6",
+      "class_name": "network proximity",
+      "application": "smart_agriculture_iot",
+      "description": "U5 moved to cloud_1, breaking regional proximity with U6",
+      "expected": "V6",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V6"
+      ],
+      "first_violation": "U5 on cloud_1 must be regional with U4 on agri_phone"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to operator_pc, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['operator_pc']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to agri_arduino, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J3",
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['agri_arduino']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to agri_phone, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "J3",
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['agri_phone']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to crop_sensor, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J3",
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['crop_sensor']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to edge_2, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['edge_2']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to edge_3, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['edge_3']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to edge_4, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['edge_4']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to edge_5, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['edge_5']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to edge_6, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['edge_6']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to edge_7, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['edge_7']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to edge_8, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['edge_8']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to edge_9, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['edge_9']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to edge_10, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['edge_10']"
+    },
+    {
+      "class": "V3",
+      "class_name": "follower co-location",
+      "application": "smart_surveillance",
+      "description": "U4 moved to cloud_1, away from hosts of U5, U6",
+      "expected": "V3",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3"
+      ],
+      "first_violation": "U4 must be on ['edge_1'] (hosts of U5, U6), found ['cloud_1']"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "U7 replica set [edge_2, edge_2]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U7 replicas ['edge_2', 'edge_2']"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "U7 replica set [edge_3, edge_3]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U7 replicas ['edge_3', 'edge_3']"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "U7 replica set [edge_7, edge_7]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U7 replicas ['edge_7', 'edge_7']"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "U7 replica set [operator_pc, operator_pc]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U7 replicas ['operator_pc', 'operator_pc']"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "crop_monitoring",
+      "description": "U3 replica set [edge_5, edge_5]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U3 replicas ['edge_5', 'edge_5']"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "crop_monitoring",
+      "description": "U4 replica set [edge_4, edge_4]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U4 replicas ['edge_4', 'edge_4']"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "U7 replicated three times [edge_1, edge_2, edge_3]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U7: 3 replicas, max 2"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "U7 replicated three times [edge_3, edge_7, edge_8]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U7: 3 replicas, max 2"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "crop_monitoring",
+      "description": "U3 replicated three times [edge_5, edge_4, edge_1]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U3: 3 replicas, max 2"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "crop_monitoring",
+      "description": "U4 replicated three times [edge_5, edge_4, edge_1]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U4: 3 replicas, max 2"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_agriculture_iot",
+      "description": "stateful U5 replicated three times [edge_4, edge_5, edge_6]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U5: 3 replicas, max 1"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "stateful U5 replicated [edge_1, edge_2]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J1",
+        "V3",
+        "V5",
+        "V7"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_2'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "stateful U6 replicated [edge_1, edge_3]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V3",
+        "V7"
+      ],
+      "first_violation": "U4 must be on ['edge_1', 'edge_3'] (hosts of U5, U6), found ['edge_1']"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_agriculture_iot",
+      "description": "stateful U5 replicated [edge_4, edge_5]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U5: 2 replicas, max 1"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_agriculture_iot",
+      "description": "stateful U5 replicated [edge_4, edge_1]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U5: 2 replicas, max 1"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "crop_monitoring",
+      "description": "stateful U2 replicated [edge_5, edge_4]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U2: 2 replicas, max 1"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "U7 reduced to one replica [edge_2]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U7: 1 of 2 requested replicas"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "smart_surveillance",
+      "description": "U7 reduced to one replica [edge_1]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U7: 1 of 2 requested replicas"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "crop_monitoring",
+      "description": "U3 reduced to one replica [edge_5]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U3: 1 of 2 requested replicas"
+    },
+    {
+      "class": "V7",
+      "class_name": "replication",
+      "application": "crop_monitoring",
+      "description": "U4 reduced to one replica [edge_4]",
+      "expected": "V7",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V7"
+      ],
+      "first_violation": "U4: 1 of 2 requested replicas"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_surveillance",
+      "description": "U1 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V2"
+      ],
+      "first_violation": "U1 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_surveillance",
+      "description": "U2 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V2"
+      ],
+      "first_violation": "U2 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_surveillance",
+      "description": "U3 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V7"
+      ],
+      "first_violation": "U3 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_surveillance",
+      "description": "U4 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V3"
+      ],
+      "first_violation": "U4 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_surveillance",
+      "description": "U5 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V7"
+      ],
+      "first_violation": "U5 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_surveillance",
+      "description": "U6 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V7"
+      ],
+      "first_violation": "U6 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_surveillance",
+      "description": "U7 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V7"
+      ],
+      "first_violation": "U7 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_agriculture_iot",
+      "description": "U1 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V2"
+      ],
+      "first_violation": "U1 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_agriculture_iot",
+      "description": "U2 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_agriculture_iot",
+      "description": "U3 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_agriculture_iot",
+      "description": "U4 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V2"
+      ],
+      "first_violation": "U4 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_agriculture_iot",
+      "description": "U5 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V7"
+      ],
+      "first_violation": "U5 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "smart_agriculture_iot",
+      "description": "U6 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V2"
+      ],
+      "first_violation": "U6 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "crop_monitoring",
+      "description": "U1 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V2"
+      ],
+      "first_violation": "U1 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "crop_monitoring",
+      "description": "U2 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V7"
+      ],
+      "first_violation": "U2 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "crop_monitoring",
+      "description": "U3 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V7"
+      ],
+      "first_violation": "U3 is not deployed"
+    },
+    {
+      "class": "V1",
+      "class_name": "completeness",
+      "application": "crop_monitoring",
+      "description": "U4 dropped from the deployment",
+      "expected": "V1",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V1",
+        "V7"
+      ],
+      "first_violation": "U4 is not deployed"
+    },
+    {
+      "class": "V10",
+      "class_name": "hardware edge",
+      "application": "smart_agriculture_iot",
+      "description": "U3 (hardware edge with U2) moved to edge_4",
+      "expected": "V10",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U3 must run only on agri_arduino (anchor A1), found ['edge_4']"
+    },
+    {
+      "class": "V10",
+      "class_name": "hardware edge",
+      "application": "smart_agriculture_iot",
+      "description": "U2 (hardware edge with U3) moved to edge_5",
+      "expected": "V10",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_5']"
+    },
+    {
+      "class": "V10",
+      "class_name": "hardware edge",
+      "application": "smart_agriculture_iot",
+      "description": "U2 moved to edge_4, U3 kept on the sensor node",
+      "expected": "V10",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "V10",
+        "V2"
+      ],
+      "first_violation": "U2 must run only on agri_arduino (anchor A1), found ['edge_4']"
+    },
+    {
+      "class": "J2",
+      "class_name": "link bandwidth",
+      "application": "smart_surveillance",
+      "description": "U3 offloaded to edge_1: raw feed overloads the operator-PC link",
+      "expected": "J2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2"
+      ],
+      "first_violation": "l_pc: 837.602 Mbps of 1000 Mbps (limit 80%)"
+    },
+    {
+      "class": "J2",
+      "class_name": "link bandwidth",
+      "application": "smart_surveillance",
+      "description": "U3 offloaded to edge_2: raw feed overloads the operator-PC link",
+      "expected": "J2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2"
+      ],
+      "first_violation": "l_pc: 837.602 Mbps of 1000 Mbps (limit 80%)"
+    },
+    {
+      "class": "J2",
+      "class_name": "link bandwidth",
+      "application": "smart_surveillance",
+      "description": "U3 offloaded to edge_3: raw feed overloads the operator-PC link",
+      "expected": "J2",
+      "detected": true,
+      "targeted": true,
+      "raised_checks": [
+        "J2"
+      ],
+      "first_violation": "l_pc: 837.602 Mbps of 1000 Mbps (limit 80%)"
+    }
+  ]
+}
